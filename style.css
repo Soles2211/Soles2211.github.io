@@ -13,6 +13,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  scroll-behavior: smooth;
 }
 
 ul {
@@ -30,7 +31,10 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--background);
+  background-color: transparent;
+  backdrop-filter: blur(8px);
+  
+  \
 }
 
 nav {
@@ -46,6 +50,11 @@ nav {
   flex-wrap: wrap;
   max-width: 100%;
 }
+
+/* Adjust the value based on your header height (e.g., 140px) */
+section {
+  scroll-margin-top: 140px;
+}   
 
 #logo {
   max-width: 50px;
@@ -145,6 +154,10 @@ h2 {
   width: 100%;
 }
 
+.popup-tag {
+
+}
+
 .projects-grid {
   display: grid;
   gap: 20px;
@@ -173,15 +186,52 @@ h2 {
     background-color 0.2s;
 }
 
+.project-card img {
+  max-width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+}
+.project-tags {
+  display: flex;
+  gap: 10px;
+  padding: 20px 10px 30px 0px;
+}
+
+.project-tags li:hover {
+  background-color: var(--secondary);
+  border: 2px solid var(--text);
+  padding: 15px;
+  box-shadow: 4px 6px 1px 4px var(--text);
+    transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
 .project-tags > li {
-  /* display: flex;
-  gap: 3px;
-  flex-wrap: wrap;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
   background-color: var(--background);
   border-radius: 10px;
   border: 2px solid var(--primary);
   padding: 15px;
-  box-shadow: 4px 6px 1px 4px var(--primary); */
+  box-shadow: 4px 6px 1px 4px var(--primary); 
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+}
+
+.project-links > a {
+  text-decoration: none;
+}
+
+.project-links > a:hover {
+
 }
 
 /* contact */
@@ -211,6 +261,10 @@ h2 {
   width: 100%;
 }
 
+#contact > h2 {
+  padding: 15px;
+}
+
 button, .form-group > input, textarea {
   font-family: inherit;
   font-size: 1rem;
@@ -230,3 +284,4 @@ footer {
   text-align: center;
   padding: 30px;
 }
+
